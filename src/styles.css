@@ -76,7 +76,7 @@ body{isolation:isolate;}
 #scrapbookBackdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse 380px 340px at var(--glow-x,80%) var(--glow-y,20%),#f9cddd55,transparent 75%);}
 #scrapbookBackdrop::before{content:'';position:absolute;inset:-12px;background-image:url('./assets/scrapbook-pattern.svg');background-size:340px 360px;opacity:.65;transform:translate(var(--paper-x,0px),var(--paper-y,0px));transition:transform .7s ease-out;}
 #scrapbookBackdrop::after{content:'';position:absolute;inset:0;background-image:radial-gradient(#c85c8210 .6px,transparent .6px);background-size:6px 6px;opacity:.45;}
-header.top,.app-footer{position:relative;z-index:1;}
+header.top{z-index:30;}.app-footer{position:relative;z-index:1;}
 @media(max-width:640px){#scrapbookBackdrop::before{background-size:290px auto;opacity:.4;}}
 @media(prefers-reduced-motion:reduce){#scrapbookBackdrop{background:radial-gradient(ellipse at 80% 20%,#f9cddd35,transparent 65%);}#scrapbookBackdrop::before{transform:none;}}
 @media(min-width:1050px){header.top{display:grid;grid-template-columns:1fr auto;}.tab-panel{max-width:1080px;margin:auto;}}
