@@ -157,6 +157,10 @@ Upgraded the Spin wheel (`src/spin.ts`, `src/stationery.css`) to a vintage stati
 - Visual critique at 1440×900 and 390×844 caught and fixed: left-aligned lead copy under “Pick a solo date”, auto-scrolling the landed row inside `.wheel-key-list`, and clipping the rotated square canvas bounding box (`overflow-x: clip`) so mobile reports zero horizontal overflow (`390 / 390`).
 - Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-f888cc33ba0dbed3`, 29 intended files) pass; targeted real Microsoft Edge Playwright test (`Spin creates one Passport page...`) passes with added companion list assertions; desktop/mobile screenshots inspected. Vitest hit a transient OneDrive `EPERM` removing `node_modules\.vitest-cache` during this turn (no `model.ts` logic was changed). No commit, push or deployment.
 
+## Passport to-do input styling — 22 December 2026
+
+Fixed the unstyled browser-default Passport to-do input (`src/passport.ts` was missing `type="text"`, so it missed the site's `input[type=text]` styles) and updated its button from plain `.icon-btn` to a static `.primary` pill button (`src/stationery.css`). Styled `.todo-add-row`, `.new-todo-input`, `.add-todo`, and `.todo-check` accent color to match the Notes field and cozy stationery palette. Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-b46acb314fa10598`, 29 intended files) pass; targeted real Microsoft Edge Playwright test (`Spin creates one Passport page...`) passes (2.6s) and the Passport Edit screenshot was inspected. No commit, push or deployment.
+
 ## Spin wheel hub mark — 3 November 2026
 
 Replaced the wheel's Unicode center glyph with an inline, CSS-colored SVG sparkle to avoid platform-specific emoji rendering on mobile. Added a mobile browser assertion for the SVG hub mark. Verified with strict TypeScript, 11 logic tests, production build/release checks and all 37 real Microsoft Edge browser tests. No commit, push or deployment.

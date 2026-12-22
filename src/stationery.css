@@ -119,6 +119,11 @@ body[data-paper="floral"] #scrapbookBackdrop::before,.swatch-floral{background-i
 @keyframes prompt-flutter{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(12deg)}}
 @media(max-width:600px){.prompt-pocket{padding:9px 10px}.prompt-pocket-slip{padding:17px 14px 12px}.prompt-pocket-actions{gap:6px}.memory-photo-caption{margin-left:8px;margin-right:8px}}
 .passport-photo{width:110px;flex:0 0 110px;}.passport-photo .rm{position:absolute;right:0;top:0;background:var(--cream);border:1px solid var(--lace);border-radius:50%;font-size:14px;width:28px;min-height:28px;cursor:pointer;}.passport-photo .frame-control{flex-direction:column;gap:3px;margin-top:10px;}.passport-photo .frame-control select{width:100%;}
+.todo-add-row{gap:10px;margin-top:8px;flex-wrap:wrap;}
+.new-todo-input{flex:1 1 220px;min-width:0;min-height:44px;padding:10px 14px;border:1.5px solid var(--pale);border-radius:10px;background:#fffdfb;color:var(--plum);font-family:'Quicksand',sans-serif;font-size:14px;}
+.new-todo-input::placeholder{color:var(--plum-soft);opacity:.85;}
+.todo-add-row .add-todo{min-height:44px;padding:10px 20px;font-size:13px;white-space:nowrap;flex-shrink:0;}
+.todo-row .todo-check{accent-color:#a44769;width:16px;height:16px;flex-shrink:0;}
 .view-gallery{background:transparent;gap:20px;padding:24px;}.view-gallery .photo-open{align-self:start;}.view-gallery img{height:auto;max-height:380px;object-fit:contain;}.entry-page,.view-card{border-radius:8px;}
 .quote-card{background:#f8edf0;border-radius:8px;}.card{border-radius:8px;}.card::before{border-radius:5px;}.task-item-single{background:#f7eef0;border-radius:6px;}
 .wheel-help{display:none;}
