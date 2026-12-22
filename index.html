@@ -252,23 +252,26 @@
       </div>
     </div>
 
-    <div class="streak-row" id="streakRow"></div>
-
-    <div class="quote-card" id="quoteCard"></div>
-
-    <div class="card">
-      <div class="eyebrow">Daily prompt</div>
-      <h3 class="prompt-text" id="promptText" style="margin:6px 0 12px;"></h3>
-      <textarea id="promptAnswer" placeholder="Answer however feels right..." style="min-height:80px;"></textarea>
+    <div class="reflect-summary">
+      <div class="quote-card" id="quoteCard"></div>
+      <div class="streak-row" id="streakRow" aria-label="Reflection and gratitude streaks"></div>
     </div>
 
-    <div class="card">
-      <div class="eyebrow">Gratitude List</div>
-      <div class="gratitude-add-row">
-        <input type="text" id="gratitudeInput" placeholder="I'm grateful for...">
-        <button class="primary" id="gratitudeAddBtn">＋ Add</button>
+    <div class="reflect-grid">
+      <div class="card reflect-prompt-card">
+        <div class="eyebrow">Daily prompt</div>
+        <h3 class="prompt-text" id="promptText"></h3>
+        <textarea id="promptAnswer" placeholder="Answer however feels right..." rows="5"></textarea>
       </div>
-      <div id="gratitudeList"></div>
+
+      <div class="card reflect-gratitude-card">
+        <div class="eyebrow">Gratitude List</div>
+        <div class="gratitude-add-row">
+          <input type="text" id="gratitudeInput" placeholder="I'm grateful for...">
+          <button class="primary" id="gratitudeAddBtn">＋ Add</button>
+        </div>
+        <div id="gratitudeList"></div>
+      </div>
     </div>
   </section>
 

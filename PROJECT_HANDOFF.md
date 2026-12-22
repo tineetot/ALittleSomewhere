@@ -161,6 +161,13 @@ Upgraded the Spin wheel (`src/spin.ts`, `src/stationery.css`) to a vintage stati
 
 Fixed the unstyled browser-default Passport to-do input (`src/passport.ts` was missing `type="text"`, so it missed the site's `input[type=text]` styles) and updated its button from plain `.icon-btn` to a static `.primary` pill button (`src/stationery.css`). Styled `.todo-add-row`, `.new-todo-input`, `.add-todo`, and `.todo-check` accent color to match the Notes field and cozy stationery palette. Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-b46acb314fa10598`, 29 intended files) pass; targeted real Microsoft Edge Playwright test (`Spin creates one Passport page...`) passes (2.6s) and the Passport Edit screenshot was inspected. No commit, push or deployment.
 
+## Reflect balanced spread — 22 December 2026
+
+Reorganized the Reflect tab (`index.html`, `src/stationery.css`) to remove the floating streak chips and bring both writing cards above the fold on desktop:
+- Combined `#quoteCard` and `#streakRow` into a compact full-width horizontal `.reflect-summary` ribbon (inline italic quote on the left, subtle dashed hairline, and quiet tabular streak counters on the right; stacks cleanly on mobile).
+- Placed **Daily prompt** and **Gratitude List** side-by-side in an equal-height `.reflect-grid` on desktop (`>= 820px`), stacked on mobile, preserving all existing IDs, page-turn animation, and save behavior in `src/reflect.ts` untouched.
+- Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-48dfd6c38c6e321b`, 29 intended files) pass; targeted real Microsoft Edge Playwright test (`Reflect answers remain...`) passes (1.6s); desktop (`1440×900`) and mobile (`390×844`) screenshots inspected with zero mobile overflow (`390 / 390`). No commit, push or deployment.
+
 ## Spin wheel hub mark — 3 November 2026
 
 Replaced the wheel's Unicode center glyph with an inline, CSS-colored SVG sparkle to avoid platform-specific emoji rendering on mobile. Added a mobile browser assertion for the SVG hub mark. Verified with strict TypeScript, 11 logic tests, production build/release checks and all 37 real Microsoft Edge browser tests. No commit, push or deployment.
