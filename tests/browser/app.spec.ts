@@ -37,6 +37,17 @@ test('Main menu is aligned with header actions and opens accessibly on desktop a
   }
 });
 test('A little later keeps tasks undated, moves task occurrences, and plans them onto the selected day',async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  const laterBtn=page.locator('#laterTaskForm button[type="submit"]');
+  const addBtn=page.locator('#addTaskBtn');
+  const beforeLaterBox=(await laterBtn.boundingBox())!;
+  const addBtnBox=(await addBtn.boundingBox())!;
+  expect(Math.abs(beforeLaterBox.height-addBtnBox.height)).toBeLessThanOrEqual(2);
+  await page.locator('#laterTaskNotes').evaluate(el=>{(el as HTMLTextAreaElement).style.height='260px';});
+  const afterLaterBox=(await laterBtn.boundingBox())!;
+  expect(Math.abs(afterLaterBox.height-beforeLaterBox.height)).toBeLessThanOrEqual(1);
+  expect(Math.abs(afterLaterBox.y-beforeLaterBox.y)).toBeLessThanOrEqual(1);
+  await page.locator('#laterTaskNotes').evaluate(el=>{(el as HTMLTextAreaElement).style.height='';});
   await page.setViewportSize({width:390,height:844});
   await page.locator('#laterTaskText').fill('Visit the flower shop');await page.locator('#laterTaskNotes').fill('Maybe this weekend');await page.locator('#laterTaskForm button[type="submit"]').click();
   await expect(page.locator('#laterTaskList .later-task-item')).toHaveCount(1);await expect(page.locator('#laterTaskList')).toContainText('Maybe this weekend');

@@ -143,6 +143,10 @@ Added a compact native disclosure beside Diary cover in the header action row, k
 
 The first layout correction put the panel in document flow; this was reverted because opening the menu pushed the tabs and page content down. The dropdown is now an overlay anchored below the header actions without changing header, navigation, or main-content geometry. Menu rows retain separate label/status grid columns. Regression coverage verifies stable layout, viewport bounds, no tab overlap, and row spacing at desktop and mobile widths. Verification is being repeated after correcting the reflow issue. No commit, push or deployment.
 
+## Save for later button sizing — 22 December 2026
+
+Fixed the Planner “A little later” `+ Save for later` button stretching vertically as the optional notes textarea grew. Replaced `grid-row:1/3;align-self:stretch;` with `grid-row:1;align-self:center;justify-self:end;white-space:nowrap;` in `src/stationery.css` so the button stays a static pill matching `+ Add task`. Added a desktop regression check in `tests/browser/app.spec.ts` verifying matching button height and unchanged height/position after resizing `#laterTaskNotes`. Verification: `npm run check`, 12 Vitest logic tests, `npm run build` (with service worker and release checks — 29 intended files), and the targeted real Microsoft Edge Playwright test pass. No commit, push or deployment.
+
 ## Spin wheel hub mark — 3 November 2026
 
 Replaced the wheel's Unicode center glyph with an inline, CSS-colored SVG sparkle to avoid platform-specific emoji rendering on mobile. Added a mobile browser assertion for the SVG hub mark. Verified with strict TypeScript, 11 logic tests, production build/release checks and all 37 real Microsoft Edge browser tests. No commit, push or deployment.
