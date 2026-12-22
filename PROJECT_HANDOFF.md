@@ -147,6 +147,16 @@ The first layout correction put the panel in document flow; this was reverted be
 
 Fixed the Planner “A little later” `+ Save for later` button stretching vertically as the optional notes textarea grew. Replaced `grid-row:1/3;align-self:stretch;` with `grid-row:1;align-self:center;justify-self:end;white-space:nowrap;` in `src/stationery.css` so the button stays a static pill matching `+ Add task`. Added a desktop regression check in `tests/browser/app.spec.ts` verifying matching button height and unchanged height/position after resizing `#laterTaskNotes`. Verification: `npm run check`, 12 Vitest logic tests, `npm run build` (with service worker and release checks — 29 intended files), and the targeted real Microsoft Edge Playwright test pass. No commit, push or deployment.
 
+## Spin wheel labels and stationery redesign — 22 December 2026
+
+Upgraded the Spin wheel (`src/spin.ts`, `src/stationery.css`) to a vintage stationery prize wheel:
+- Fixed previously invisible slice numbers (they inherited slice fill color) and rendered crisp 2× HiDPI radial short labels directly on every wedge, oriented upright at rest, with no generic emoji.
+- Added double cream/rose outer rim, brass-rose pin ticks between slices, a notched paper-tag pointer, inner collar ring, and an active deep-berry wedge highlight when landed.
+- Added a numbered companion “Possible picks” list beside the wheel on desktop and below it on mobile showing full titles and estimated budgets, auto-scrolling to and highlighting the landed item while subtly dimming others (and while spinning).
+- Styled the landed result as a compact card matching the stationery palette; preserved existing `wheelRotation` math, `flow` persistence, `Decorate` toolbar handling, `.hub svg` mark, and reduced-motion behavior.
+- Visual critique at 1440×900 and 390×844 caught and fixed: left-aligned lead copy under “Pick a solo date”, auto-scrolling the landed row inside `.wheel-key-list`, and clipping the rotated square canvas bounding box (`overflow-x: clip`) so mobile reports zero horizontal overflow (`390 / 390`).
+- Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-f888cc33ba0dbed3`, 29 intended files) pass; targeted real Microsoft Edge Playwright test (`Spin creates one Passport page...`) passes with added companion list assertions; desktop/mobile screenshots inspected. Vitest hit a transient OneDrive `EPERM` removing `node_modules\.vitest-cache` during this turn (no `model.ts` logic was changed). No commit, push or deployment.
+
 ## Spin wheel hub mark — 3 November 2026
 
 Replaced the wheel's Unicode center glyph with an inline, CSS-colored SVG sparkle to avoid platform-specific emoji rendering on mobile. Added a mobile browser assertion for the SVG hub mark. Verified with strict TypeScript, 11 logic tests, production build/release checks and all 37 real Microsoft Edge browser tests. No commit, push or deployment.
