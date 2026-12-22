@@ -19,12 +19,18 @@ test('Main menu is aligned with header actions and opens accessibly on desktop a
     await page.setViewportSize(viewport);
     const menu=page.locator('#mainMenu'),summary=menu.locator('summary'),panel=menu.locator('.main-menu-panel');
     await expect(summary).toHaveAttribute('aria-expanded','false');
+    const headerBefore=await page.locator('header.top').boundingBox(),tabsBefore=await page.getByRole('navigation',{name:'Your scrapbook sections'}).boundingBox(),mainBefore=await page.locator('main').boundingBox();
     await summary.click();await expect(menu).toHaveAttribute('open','');await expect(summary).toHaveAttribute('aria-expanded','true');
     await expect(panel).toBeVisible();await expect(panel).toContainText('Settings');await expect(panel).toContainText('Motivational Jar');
     await expect(panel.getByRole('button',{name:/Settings/})).toBeDisabled();await expect(panel.getByRole('button',{name:/Motivational Jar/})).toBeDisabled();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     const panelBox=await panel.boundingBox();expect(panelBox).not.toBeNull();expect(panelBox!.x).toBeGreaterThanOrEqual(0);expect(panelBox!.x+panelBox!.width).toBeLessThanOrEqual(viewport.width+1);
-    if(viewport.width===390){const decorateBox=await page.locator('#decorateDrawer summary').boundingBox();expect(decorateBox).not.toBeNull();const x=Math.max(panelBox!.x,decorateBox!.x)+1,y=Math.max(panelBox!.y,decorateBox!.y)+1;expect(x).toBeLessThan(Math.min(panelBox!.x+panelBox!.width,decorateBox!.x+decorateBox!.width));expect(y).toBeLessThan(Math.min(panelBox!.y+panelBox!.height,decorateBox!.y+decorateBox!.height));expect(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('.main-menu-panel')!==null,{x,y})).toBe(true);}
+    const tabsBox=await page.getByRole('navigation',{name:'Your scrapbook sections'}).boundingBox();expect(tabsBox).not.toBeNull();
+    const headerAfter=await page.locator('header.top').boundingBox(),mainAfter=await page.locator('main').boundingBox();
+    expect(headerAfter).toEqual(headerBefore);expect(tabsBox).toEqual(tabsBefore);expect(mainAfter).toEqual(mainBefore);
+    const tabsDoNotOverlapPanel=panelBox!.x+panelBox!.width<=tabsBox!.x+1||tabsBox!.x+tabsBox!.width<=panelBox!.x+1||panelBox!.y+panelBox!.height<=tabsBox!.y+1||tabsBox!.y+tabsBox!.height<=panelBox!.y+1;
+    expect(tabsDoNotOverlapPanel).toBe(true);
+    const itemSpacing=await panel.evaluate(element=>Array.from(element.querySelectorAll('li button')).every(button=>{const [label,badge]=Array.from(button.children) as HTMLElement[];return label.getBoundingClientRect().right+8<=badge.getBoundingClientRect().left;}));expect(itemSpacing).toBe(true);
     await page.keyboard.press('Escape');await expect(menu).not.toHaveAttribute('open','');await expect(summary).toHaveAttribute('aria-expanded','false');await expect(summary).toBeFocused();
     await summary.click();await page.getByRole('navigation',{name:'Your scrapbook sections'}).getByRole('button',{name:'Reflect'}).click();await expect(menu).not.toHaveAttribute('open','');
     await expect(page.getByRole('navigation',{name:'Your scrapbook sections'})).toBeVisible();

@@ -139,6 +139,10 @@ Added a persistent, undated Planner list with direct add, optional notes, deleti
 
 Added a compact native disclosure beside Diary cover in the header action row, keeping the five main section tabs unchanged. Settings and Motivational Jar are visible as clearly disabled “Coming soon” destinations for future work. The menu closes on Escape or an outside click, reflects expanded state for assistive technology, and is covered at desktop and narrow mobile widths. On mobile, the dropdown opens below the complete header so it does not cover the section tabs. Raised the header stacking level so the open dropdown remains above page controls, including Decorate; a browser regression checks the overlapping hit target. Verification after the stacking fix: strict TypeScript, production build/release checks, and the focused menu test pass. The full Edge suite was last run before this stacking fix and passed 41 of 42; its unrelated sticker-drag failure remains documented above. No commit, push or deployment.
 
+## Main menu layout correction — 20 December 2026
+
+The first layout correction put the panel in document flow; this was reverted because opening the menu pushed the tabs and page content down. The dropdown is now an overlay anchored below the header actions without changing header, navigation, or main-content geometry. Menu rows retain separate label/status grid columns. Regression coverage verifies stable layout, viewport bounds, no tab overlap, and row spacing at desktop and mobile widths. Verification is being repeated after correcting the reflow issue. No commit, push or deployment.
+
 ## Spin wheel hub mark — 3 November 2026
 
 Replaced the wheel's Unicode center glyph with an inline, CSS-colored SVG sparkle to avoid platform-specific emoji rendering on mobile. Added a mobile browser assertion for the SVG hub mark. Verified with strict TypeScript, 11 logic tests, production build/release checks and all 37 real Microsoft Edge browser tests. No commit, push or deployment.
