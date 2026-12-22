@@ -80,21 +80,27 @@
         </div>
       </div>
 
-      <section class="card journal-search" id="journalSearch" aria-labelledby="journalSearchHeading" hidden>
-        <h3 id="journalSearchHeading">Find an entry</h3>
-        <form id="journalSearchForm">
-          <label for="journalSearchText">Words or date (YYYY-MM-DD)</label>
-          <input id="journalSearchText" type="search" maxlength="100" placeholder="Search your pages…" autocomplete="off">
-          <label for="journalSearchDate">Filter to a day (optional)</label>
-          <input id="journalSearchDate" type="date">
-          <div class="journal-search-actions">
-            <button class="primary" type="submit">Search</button>
-            <button class="ghost small" id="journalSearchClose" type="button">Close search</button>
-          </div>
-        </form>
-        <p id="journalSearchStatus" class="journal-search-status" role="status" aria-live="polite"></p>
-        <ul id="journalSearchResults" class="journal-search-results" aria-label="Matching Journal entries"></ul>
-      </section>
+      <div class="journal-search-anchor">
+        <section class="card journal-search" id="journalSearch" aria-labelledby="journalSearchHeading" hidden>
+          <h3 id="journalSearchHeading">Find an entry</h3>
+          <form id="journalSearchForm">
+            <div class="journal-search-field">
+              <label for="journalSearchText">Words or date (YYYY-MM-DD)</label>
+              <input id="journalSearchText" type="search" maxlength="100" placeholder="Search your pages…" autocomplete="off">
+            </div>
+            <div class="journal-search-field">
+              <label for="journalSearchDate">Filter to a day (optional)</label>
+              <input id="journalSearchDate" type="date">
+            </div>
+            <div class="journal-search-actions">
+              <button class="primary" type="submit">Search</button>
+              <button class="ghost small" id="journalSearchClose" type="button">Close search</button>
+            </div>
+          </form>
+          <p id="journalSearchStatus" class="journal-search-status" role="status" aria-live="polite"></p>
+          <ul id="journalSearchResults" class="journal-search-results" aria-label="Matching Journal entries"></ul>
+        </section>
+      </div>
 
       <div class="card" style="padding:18px;">
         <div class="planner-nav">
@@ -128,9 +134,19 @@
 
       <div class="mood-row" id="moodRow"></div>
 
-      <section class="prompt-pocket" aria-label="Optional Journal prompt">
-        <div class="prompt-pocket-heading">
-          <span class="prompt-pocket-title">Prompt Pocket</span>
+      <div class="journal-tools-wrap">
+        <div class="journal-toolbar">
+          <button class="fmt-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+          <button class="fmt-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+          <button class="fmt-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+          <button class="fmt-btn" id="highlightNoteBtn" title="Highlight selected text and attach a note">Highlight + note</button>
+          <select id="fontPicker" class="font-picker" aria-label="Journal font">
+            <option value="'Caveat', cursive">Caveat</option>
+            <option value="'Shadows Into Light', cursive">Shadows Into Light</option>
+            <option value="'Homemade Apple', cursive">Homemade Apple</option>
+            <option value="'Patrick Hand', cursive">Patrick Hand</option>
+            <option value="'Indie Flower', cursive">Indie Flower</option>
+          </select>
           <button type="button" class="prompt-pocket-toggle" id="promptPocketToggle" aria-expanded="false" aria-controls="promptPocketSlip">Find a little prompt</button>
         </div>
         <div class="prompt-pocket-slip" id="promptPocketSlip" hidden>
@@ -141,20 +157,6 @@
           </div>
         </div>
         <p class="prompt-pocket-status" id="promptPocketStatus" role="status"></p>
-      </section>
-
-      <div class="journal-toolbar">
-        <button class="fmt-btn" data-cmd="bold" title="Bold"><b>B</b></button>
-        <button class="fmt-btn" data-cmd="italic" title="Italic"><i>I</i></button>
-        <button class="fmt-btn" data-cmd="underline" title="Underline"><u>U</u></button>
-        <button class="fmt-btn" id="highlightNoteBtn" title="Highlight selected text and attach a note">Highlight + note</button>
-        <select id="fontPicker" class="font-picker">
-          <option value="'Caveat', cursive">Caveat</option>
-          <option value="'Shadows Into Light', cursive">Shadows Into Light</option>
-          <option value="'Homemade Apple', cursive">Homemade Apple</option>
-          <option value="'Patrick Hand', cursive">Patrick Hand</option>
-          <option value="'Indie Flower', cursive">Indie Flower</option>
-        </select>
       </div>
 
       <div class="journal-page" id="journalPaper">

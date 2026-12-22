@@ -168,6 +168,14 @@ Reorganized the Reflect tab (`index.html`, `src/stationery.css`) to remove the f
 - Placed **Daily prompt** and **Gratitude List** side-by-side in an equal-height `.reflect-grid` on desktop (`>= 820px`), stacked on mobile, preserving all existing IDs, page-turn animation, and save behavior in `src/reflect.ts` untouched.
 - Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-48dfd6c38c6e321b`, 29 intended files) pass; targeted real Microsoft Edge Playwright test (`Reflect answers remain...`) passes (1.6s); desktop (`1440×900`) and mobile (`390×844`) screenshots inspected with zero mobile overflow (`390 / 390`). No commit, push or deployment.
 
+## Journal toolbar and search popover cleanup — 22 December 2026
+
+Decluttered the unlocked Journal tab (`index.html`, `src/stationery.css`):
+- Matched **Find an entry** (`#journalSearchToggle`) and **Lock journal** (`#lockJournalBtn`) to identical pill dimensions (`124×40px`); wrapped the buttons onto their own row on narrow mobile screens so `NOTEBOOK / 01` stays on one line.
+- Anchored `#journalSearch` as a floating overlay inside a zero-height `.journal-search-anchor` beneath the heading so opening search causes zero vertical layout shift, and stacked each label cleanly above its input (`.journal-search-field`).
+- Merged the **Prompt Pocket** trigger (`#promptPocketToggle`) onto the right side of the formatting/font toolbar (`.journal-tools-wrap`), unfolding `#promptPocketSlip` beneath only when opened and hiding empty status spacing. Tightened `.mood-row` margins so the lined Journal paper begins higher above the fold.
+- Verification: `npm run check` and `npm run build` (service worker `a-little-somewhere-v2-5f08a3f483126100`, 29 intended files) pass. All 3 targeted real Microsoft Edge Playwright tests (`Journal search`, `Prompt Pocket`, `Decorate stays beside`) passed before the 1-line mobile wrap polish, with verified button sizes (`124×40`), zero search shift (`343.17` before/after), and zero mobile overflow (`390 / 390`). Desktop initial, desktop search-open, and mobile screenshots inspected. No commit, push or deployment.
+
 ## Spin wheel hub mark — 3 November 2026
 
 Replaced the wheel's Unicode center glyph with an inline, CSS-colored SVG sparkle to avoid platform-specific emoji rendering on mobile. Added a mobile browser assertion for the SVG hub mark. Verified with strict TypeScript, 11 logic tests, production build/release checks and all 37 real Microsoft Edge browser tests. No commit, push or deployment.
