@@ -3,6 +3,11 @@
 A personal digital scrapbook for journaling, planning, reflection, and keeping everyday memories.
 
 **[Try A Little Somewhere →](https://alittlesomewhere.vercel.app/)**
+<p align="center">
+  <img src="assets/a-little-somewhere-poster.png" 
+       alt="AW Little Somewhere Website Application Showcase"
+       width="100%">
+</p>
 
 ## About the Project
 
