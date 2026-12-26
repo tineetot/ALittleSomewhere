@@ -2,6 +2,12 @@
 
 Status: implemented locally. No deployment, Firebase access, database modification, or legacy data migration performed.
 
+## Main menu dropdown alignment — 26 December 2026
+
+- Anchored the Main menu dropdown to its own `<details>` control instead of the full header-actions row. The panel now stays attached to the button and aligns its right edge at desktop and mobile widths.
+- Verification: strict TypeScript check, production build, release verification and `git diff --check` pass. No deployment performed.
+- Browser screenshot recheck remains unverified in this session because no browser page was shared.
+
 ## Calendar spacing fix — 29 October 2026
 
 - Reproduced the reported oversized first-week gap in the production browser preview before editing. The first row was approximately 60px taller than later rows in October 2026.
