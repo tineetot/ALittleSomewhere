@@ -2,6 +2,12 @@
 
 Status: implemented locally. No deployment, Firebase access, database modification, or legacy data migration performed.
 
+## Pink landing background — 26 December 2026
+
+- Added the supplied `bg-pink (1).jpg` as the front-page background only. A CSS wash controlled by `--landing-image-wash` preserves headline contrast, while the existing interactive butterfly and ribbon remain available over a softened decorative scene.
+- Verification: strict TypeScript, 12 logic tests, production build and release verification pass. The release now contains 30 intended files. Browser screenshot recheck remains unverified in this session because no browser page was shared.
+- No deployment performed.
+
 ## Main menu dropdown alignment — 26 December 2026
 
 - Anchored the Main menu dropdown to its own `<details>` control instead of the full header-actions row. The panel now stays attached to the button and aligns its right edge at desktop and mobile widths.
@@ -75,6 +81,10 @@ Approved after the user reviewed the direction and said “go.” This section s
 ## Pending / blocked
 
 - No implementation blocker or deployment task is outstanding.
+
+## Journal prompt declutter — 29 December 2026
+
+Removed the optional Journal Prompt Pocket from `index.html`, `src/journal.ts`, `src/stationery.css` and `src/content.ts` so the Journal toolbar stays focused on formatting, font, mood and writing. Reflect's streak-backed Daily prompt remains unchanged. Replaced the old Prompt Pocket browser test with a regression check that Journal has no prompt control while Reflect still shows its Daily prompt. Verification: `npm run check`, `npm test`, `npm run build`, diagnostics and the focused Edge regression pass. The full 42-test Edge run passed the new test and all unrelated coverage except one transient private-save test failure; that test passed when rerun alone. No deployment.
 
 ## Unverified / practical limits
 

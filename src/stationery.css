@@ -105,22 +105,8 @@ body[data-paper="floral"] #scrapbookBackdrop::before,.swatch-floral{background-i
 .memory-photo-caption .memory-note-count{padding-top:4px;}
 .journal-tools-wrap{margin:0 0 12px;}
 .journal-tools-wrap .journal-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:8px 12px;background:#fffaf4cc;border:1px dashed var(--lace);border-radius:10px;}
-.journal-tools-wrap .prompt-pocket-toggle{margin-left:auto;min-height:38px;padding:6px 14px;border:1px solid var(--lace);border-radius:999px;background:var(--cream);color:var(--rose-deep);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;}
-.journal-tools-wrap .prompt-pocket-toggle:hover{background:var(--pale);}
-.prompt-pocket-slip{position:relative;max-width:620px;margin:12px auto 2px;padding:18px 22px 14px;background:#fffaf4;border:1px solid #f0bfd2;border-radius:3px 8px 8px 3px;box-shadow:0 5px 14px #5c435315;transform-origin:top center;}
-.prompt-pocket-slip::before{content:'';position:absolute;top:-8px;left:calc(50% - 29px);width:58px;height:18px;background:repeating-linear-gradient(45deg,#e2789b55 0 4px,#f9cddd99 4px 8px);transform:rotate(-2deg);}
-.prompt-pocket-slip::after{content:'✦';position:absolute;right:12px;top:8px;color:var(--rose);font-size:16px;animation:prompt-flutter 1.8s ease-in-out infinite;}
-.prompt-pocket-slip.is-opening{animation:prompt-unfold .38s cubic-bezier(.2,.7,.25,1) both;}
-#promptPocketText{margin:0 14px 12px;color:var(--plum);font-family:'Caveat',cursive;font-size:clamp(20px,3vw,26px);line-height:1.35;text-align:center;}
-.prompt-pocket-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
-.prompt-pocket-actions button.primary{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1px solid #963b5d;border-radius:999px;background:#963b5d;color:var(--cream);font-family:'Quicksand',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s,box-shadow .2s;}
-.prompt-pocket-actions button.primary:hover{background:#7b2e4b;box-shadow:0 4px 12px #963b5d25;}
 #journalText:focus-visible{outline:none;}
-.prompt-pocket-status{min-height:0;margin:6px 0 0;color:var(--plum-soft);font-size:11px;text-align:center;}
-.prompt-pocket-status:empty{display:none;margin:0;}
-@keyframes prompt-unfold{from{opacity:0;transform:perspective(700px) rotateX(-16deg) scale(.97)}to{opacity:1;transform:perspective(700px) rotateX(0) scale(1)}}
-@keyframes prompt-flutter{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(12deg)}}
-@media(max-width:600px){.journal-tools-wrap .journal-toolbar{padding:8px;gap:6px;}.journal-tools-wrap .prompt-pocket-toggle{margin-left:0;}.prompt-pocket-slip{padding:17px 14px 12px}.prompt-pocket-actions{gap:6px}.memory-photo-caption{margin-left:8px;margin-right:8px}}
+@media(max-width:600px){.journal-tools-wrap .journal-toolbar{padding:8px;gap:6px;}.memory-photo-caption{margin-left:8px;margin-right:8px}}
 .passport-photo{width:110px;flex:0 0 110px;}.passport-photo .rm{position:absolute;right:0;top:0;background:var(--cream);border:1px solid var(--lace);border-radius:50%;font-size:14px;width:28px;min-height:28px;cursor:pointer;}.passport-photo .frame-control{flex-direction:column;gap:3px;margin-top:10px;}.passport-photo .frame-control select{width:100%;}
 .todo-add-row{gap:10px;margin-top:8px;flex-wrap:wrap;}
 .new-todo-input{flex:1 1 220px;min-width:0;min-height:44px;padding:10px 14px;border:1.5px solid var(--pale);border-radius:10px;background:#fffdfb;color:var(--plum);font-family:'Quicksand',sans-serif;font-size:14px;}

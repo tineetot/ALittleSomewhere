@@ -47,9 +47,9 @@ body.on-cover{background:var(--blush)}body.on-cover #scrapbookBackdrop{display:n
 @media(max-width:600px){.onboarding-dialog{padding:26px 20px 22px}}
 
 /* Layered desk edges leave a quiet, readable centre. */
-#landing{isolation:isolate;background:radial-gradient(ellipse at 45% 40%,var(--cream),var(--blush) 65%,#f9cddd88)}
+#landing{--landing-image-wash:.72;isolation:isolate;background-color:var(--blush);background-image:linear-gradient(rgb(255 250 244 / var(--landing-image-wash)),rgb(255 250 244 / var(--landing-image-wash))),url("./assets/bg-pink.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
 #landing::before{display:none}
-.landing-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--scene-x:0px;--scene-y:0px}
+.landing-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.18;--scene-x:0px;--scene-y:0px}
 .scene-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 0 80%,#f2aac355,transparent 45%),radial-gradient(ellipse at 100% 10%,#f9cddd99,transparent 45%)}
 .scene-gingham{position:absolute;width:280px;height:115%;top:-40px;left:-205px;transform:rotate(-9deg) translate(var(--scene-x),var(--scene-y));background:repeating-linear-gradient(90deg,#c85c8219 0 15px,transparent 15px 30px),repeating-linear-gradient(0deg,#c85c8219 0 15px,#fffaf4 15px 30px);border-right:7px solid #fffaf4;box-shadow:5px 2px 18px #c85c8210}
 .scene-paper{position:absolute;width:300px;height:430px;right:-195px;top:2%;background:repeating-linear-gradient(0deg,transparent 0 25px,#e2789b29 25px 26px),#fffaf4;transform:rotate(14deg) translate(var(--scene-x),var(--scene-y));box-shadow:-4px 8px 16px #c85c8212;border:1px solid #f0bfd2}
