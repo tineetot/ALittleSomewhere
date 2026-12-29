@@ -9,6 +9,7 @@ import {
   flushJournal,
   privatePending,
   journalDecorationContext,
+  lockJournal,
 } from "./journal";
 import {
   initReflect,
@@ -25,6 +26,7 @@ import {
 } from "./passport";
 import { renderSpin } from "./spin";
 import { vault } from "./services";
+import { initSettings } from "./settings";
 let active = "planner";
 let tabRevision = 0;
 const decorateDrawer = $<HTMLDetailsElement>("decorateDrawer");
@@ -107,11 +109,18 @@ export async function flushAll(): Promise<void> {
     flushPassport(),
   ]);
 }
+async function refreshAfterSettings(): Promise<void> {
+  if (vault.unlocked) await lockJournal();
+  await initBackdrop();
+  await renderActive();
+  positionDecorate();
+}
 initUI();
 initJournal();
 initReflect();
 initPlanner();
 initPassport();
+initSettings(flushAll, refreshAfterSettings);
 void attempt(initBackdrop);
 window.addEventListener("journalviewchange", positionDecorate);
 window.addEventListener("tabcontentrendered", positionDecorate);

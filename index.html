@@ -29,7 +29,7 @@
       <div class="main-menu-panel">
         <p class="main-menu-heading">A little more</p>
         <ul>
-          <li><button type="button" disabled><span>Settings</span><span class="menu-coming">Coming soon</span></button></li>
+          <li><button type="button" id="settingsBtn"><span>Settings</span><span aria-hidden="true">›</span></button></li>
           <li><button type="button" disabled><span>Motivational Jar</span><span class="menu-coming">Coming soon</span></button></li>
         </ul>
       </div>
@@ -51,12 +51,24 @@
 <div class="desk-toolbar"><details id="decorateDrawer" class="decorate-drawer">
 <summary>Decorate <span aria-hidden="true">＋</span></summary><div class="decorate-content">
 <button id="closeDecorate" class="text-button close-decorate">Done</button>
+<!-- Background choices are also available here as a quick shortcut. -->
 <fieldset class="paper-settings"><legend>Background</legend><div class="paper-choices">
 <button type="button" data-paper="paper" class="paper-choice" aria-pressed="true"><span class="paper-swatch swatch-paper" aria-hidden="true"></span>Paper</button><button type="button" data-paper="gingham" class="paper-choice" aria-pressed="false"><span class="paper-swatch swatch-gingham" aria-hidden="true"></span>Gingham</button><button type="button" data-paper="dots" class="paper-choice" aria-pressed="false"><span class="paper-swatch swatch-dots" aria-hidden="true"></span>Dots</button><button type="button" data-paper="floral" class="paper-choice" aria-pressed="false"><span class="paper-swatch swatch-floral" aria-hidden="true"></span>Floral</button>
 </div></fieldset>
 <section id="journalDecorationTools" aria-label="Journal stickers" hidden><h3>Stickers</h3><div id="stickerTray" class="sticker-tray"></div><p id="stickerHint" class="control-hint">Choose a sticker to place on this page.</p><div class="sticker-controls"><button id="arrangeStickers" class="ghost" aria-pressed="false">Arrange stickers</button><div id="selectedStickerTools" hidden><label for="stickerSize">Size</label><input id="stickerSize" type="range" min="48" max="144" value="80"><label for="stickerRotation">Rotate</label><input id="stickerRotation" type="range" min="-180" max="180" value="-8"><button id="removeSticker" class="text-button">Remove sticker</button></div></div></section>
 <div class="update-controls"><button id="checkUpdates" class="text-button">Check for updates</button><p id="offlineState" role="status" hidden></p></div>
 </div></details></div>
+
+<div class="modal-overlay settings-overlay" id="settingsModal">
+  <div class="settings-window" role="document">
+    <div class="settings-heading"><div><div class="eyebrow">A Little Somewhere / Housekeeping</div><h2>Settings</h2><p class="settings-kicker">Keep your little archive comfortable, private, and portable.</p></div><button class="ghost small" id="settingsClose" aria-label="Close Settings">Close</button></div>
+    <div class="settings-grid">
+      <section class="settings-section"><div class="settings-section-title"><span class="settings-mark">✦</span><div><h3>Paper &amp; atmosphere</h3><p>Choose the quiet backdrop behind your pages.</p></div></div><fieldset class="paper-settings"><legend class="sr-only">Background</legend><div class="paper-choices"><button type="button" data-paper="paper" class="paper-choice" aria-pressed="true"><span class="paper-swatch swatch-paper" aria-hidden="true"></span>Paper</button><button type="button" data-paper="gingham" class="paper-choice" aria-pressed="false"><span class="paper-swatch swatch-gingham" aria-hidden="true"></span>Gingham</button><button type="button" data-paper="dots" class="paper-choice" aria-pressed="false"><span class="paper-swatch swatch-dots" aria-hidden="true"></span>Dots</button><button type="button" data-paper="floral" class="paper-choice" aria-pressed="false"><span class="paper-swatch swatch-floral" aria-hidden="true"></span>Floral</button></div></fieldset></section>
+      <section class="settings-section"><div class="settings-section-title"><span class="settings-mark">↗</span><div><h3>Backup your scrapbook</h3><p>Export a complete copy, or restore one you made earlier.</p></div></div><div class="backup-actions"><button class="primary" id="exportBackup">Export backup</button><label class="ghost file-button">Import backup<input id="backupFile" type="file" accept="application/json,.json"></label></div><div class="backup-note"><strong>Private by design.</strong> Journal and Memories stay encrypted inside the backup. Your passphrase is never included.</div><p id="backupStatus" class="settings-status" role="status"></p><div class="backup-confirm" hidden><p id="backupPreview"></p><p class="backup-warning">Importing replaces the current scrapbook on this device. This cannot be undone unless you export the current scrapbook first.</p><div class="action-row"><button class="ghost" id="backupCancel">Cancel</button><button class="primary" id="backupConfirm">Replace with this backup</button></div></div></section>
+      <section class="settings-section settings-wide"><div class="settings-section-title"><span class="settings-mark">⌁</span><div><h3>Privacy &amp; app</h3><p>Your content stays in this browser. There is no sync or passphrase recovery.</p></div></div><div class="settings-info-list"><div><strong>Journal lock</strong><span>Locking clears private pages from the screen and session.</span><button class="ghost small" id="settingsLock">Lock Journal</button></div><div><strong>Offline scrapbook</strong><span id="settingsOfflineState">Your pages are available without an internet connection.</span></div><div><strong>Version 2</strong><span>Local IndexedDB storage · encrypted private pages</span></div></div></section>
+    </div>
+  </div>
+</div>
   <!-- ================= JOURNAL TAB ================= -->
   <section id="tab-journal" class="tab-panel">
 

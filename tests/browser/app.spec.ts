@@ -22,7 +22,7 @@ test('Main menu is aligned with header actions and opens accessibly on desktop a
     const headerBefore=await page.locator('header.top').boundingBox(),tabsBefore=await page.getByRole('navigation',{name:'Your scrapbook sections'}).boundingBox(),mainBefore=await page.locator('main').boundingBox();
     await summary.click();await expect(menu).toHaveAttribute('open','');await expect(summary).toHaveAttribute('aria-expanded','true');
     await expect(panel).toBeVisible();await expect(panel).toContainText('Settings');await expect(panel).toContainText('Motivational Jar');
-    await expect(panel.getByRole('button',{name:/Settings/})).toBeDisabled();await expect(panel.getByRole('button',{name:/Motivational Jar/})).toBeDisabled();
+    await expect(panel.getByRole('button',{name:/Settings/})).toBeEnabled();await expect(panel.getByRole('button',{name:/Motivational Jar/})).toBeDisabled();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     const panelBox=await panel.boundingBox();expect(panelBox).not.toBeNull();expect(panelBox!.x).toBeGreaterThanOrEqual(0);expect(panelBox!.x+panelBox!.width).toBeLessThanOrEqual(viewport.width+1);
     const tabsBox=await page.getByRole('navigation',{name:'Your scrapbook sections'}).boundingBox();expect(tabsBox).not.toBeNull();
@@ -207,8 +207,8 @@ test('A waiting production update activates through its button and retains unrel
 });
 test('Stationery backgrounds persist, keep opaque paper, and replace the footer copy',async({page})=>{
   await expect(page.locator('.app-footer')).toHaveCount(0);await expect(page.locator('#saveState')).toBeEmpty();await page.locator('#decorateDrawer summary').click();
-  for(const pattern of ['gingham','dots','floral','paper']){await page.locator(`button[data-paper="${pattern}"]`).click();await expect(page.locator('body')).toHaveAttribute('data-paper',pattern);await expect(page.locator(`button[data-paper="${pattern}"]`)).toHaveAttribute('aria-pressed','true');expect(await page.locator('#tab-planner>.card').nth(1).evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(255, 250, 244)');}
-  await page.locator('button[data-paper="gingham"]').click();await expect(page.locator('body')).toHaveAttribute('data-paper','gingham');await page.reload();await expect(page.locator('body')).toHaveAttribute('data-paper','gingham');
+  for(const pattern of ['gingham','dots','floral','paper']){await page.locator(`#decorateDrawer button[data-paper="${pattern}"]`).click();await expect(page.locator('body')).toHaveAttribute('data-paper',pattern);await expect(page.locator(`#decorateDrawer button[data-paper="${pattern}"]`)).toHaveAttribute('aria-pressed','true');expect(await page.locator('#tab-planner>.card').nth(1).evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(255, 250, 244)');}
+  await page.locator('#decorateDrawer button[data-paper="gingham"]').click();await expect(page.locator('body')).toHaveAttribute('data-paper','gingham');await page.reload();await expect(page.locator('body')).toHaveAttribute('data-paper','gingham');
 });
 test('Journal stickers drag, resize, rotate, persist by date, and clear when locked',async({page})=>{
   await setupPrivate(page);await page.locator('#journalText').fill('A page with stationery');await page.locator('#decorateDrawer summary').click();await page.getByRole('button',{name:'Add bow sticker',exact:true}).click();await expect(page.locator('.page-sticker')).toHaveCount(1);

@@ -1,5 +1,19 @@
 # Project handoff — 28 October 2026
 
+## Settings and backup window — 29 December 2026
+
+- Added a working Settings action to the main menu with a responsive stationery-style modal covering paper backgrounds, backup, privacy, offline status and Journal locking.
+- Added complete JSON backup export/import for the current `a-little-somewhere-v2` records. Private Journal/Memories vault bytes remain encrypted; passphrases and plaintext private content are never exported.
+- Imports validate the backup format, public records, vault envelope and background setting before one IndexedDB replacement transaction. The UI shows a contents summary and requires explicit replacement confirmation.
+- Kept the existing Decorate background shortcuts for continuity; Settings is the canonical home for the same choices. Existing storage namespaces and saved records are unchanged.
+- Updated browser coverage for the now-enabled Settings action and scoped the existing background test to the Decorate shortcut because the same choices now also appear in Settings. Strict TypeScript, logic tests, production build and release verification pass. The full browser suite reached 42/43 before the final selector correction; the corrected background test and menu test both pass in focused reruns.
+
+## Settings visual cleanup — 29 December 2026
+
+- Fixed the sticky header stacking context painting over the Settings modal by elevating the open Settings layout context and keeping the modal within the viewport.
+- Removed the Settings handwritten subtitle and decorative symbol marks. Settings now uses the simple Quicksand interface font throughout while backup behavior remains unchanged.
+- Live browser geometry check confirms the modal title is fully visible, the header no longer overlaps it, and the production build/release verifier pass.
+
 Status: implemented locally. No deployment, Firebase access, database modification, or legacy data migration performed.
 
 ## Pink landing background — 26 December 2026

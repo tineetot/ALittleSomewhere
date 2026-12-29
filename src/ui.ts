@@ -39,7 +39,7 @@ export function initUI():void {
   const previous=new Map<HTMLElement,HTMLElement|null>();
   const overlays=document.querySelectorAll<HTMLElement>('.modal-overlay,.calendar-overlay');
   overlays.forEach(el=>{
-    el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',el.id.includes('calendar')?'Choose a date':el.id==='photoLightbox'?'Photo viewer':el.id==='noteBubbleModal'?'Highlight note':'Repeating task deletion');el.tabIndex=-1;
+    el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',el.id.includes('calendar')?'Choose a date':el.id==='photoLightbox'?'Photo viewer':el.id==='noteBubbleModal'?'Highlight note':el.id==='settingsModal'?'Settings':'Repeating task deletion');el.tabIndex=-1;
     new MutationObserver(()=>{
       const open=el.classList.contains('show');
       if(open&&!previous.has(el)){previous.set(el,document.activeElement as HTMLElement);(el.querySelector<HTMLElement>('button,input,textarea')||el).focus();}

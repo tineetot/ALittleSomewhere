@@ -162,6 +162,7 @@ async function lock():Promise<void>{
     await openJournal();
   }finally{locking=false;input('memoryFrame').disabled=false;if(vault.unlocked){editor().contentEditable=ready?'true':'false';input('memoryNote').disabled=!ready;input('memoryImageInput').disabled=!ready;const photoCaption=$('memoryGallery').querySelector<HTMLTextAreaElement>('#memoryPhotoCaption');if(photoCaption)photoCaption.disabled=!ready;journalDecorationContext(document.querySelector('[data-tab="journal"]')?.classList.contains('active')||false);}}
 }
+export async function lockJournal():Promise<void>{await lock();}
 export function initJournal():void {
   desk=new StickerDesk(()=>current,value=>patch(value));
   editor().setAttribute('role','textbox');editor().setAttribute('aria-label','Daily journal entry');editor().setAttribute('aria-multiline','true');

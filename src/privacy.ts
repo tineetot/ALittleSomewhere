@@ -1,8 +1,8 @@
 import { exclusive, SerialQueue, type StorageAdapter } from './storage';
 import { validPrivate, type PrivateData } from './model';
 const ITERATIONS=600_000;
-interface Envelope {version:2; salt:Uint8Array; iv:Uint8Array; ciphertext:ArrayBuffer; iterations:number}
-function envelope(v:unknown):v is Envelope { const e=v as Envelope;return !!e&&e.version===2&&e.salt instanceof Uint8Array&&e.salt.length===16&&e.iv instanceof Uint8Array&&e.iv.length===12&&e.ciphertext instanceof ArrayBuffer&&e.iterations===ITERATIONS; }
+export interface Envelope {version:2; salt:Uint8Array; iv:Uint8Array; ciphertext:ArrayBuffer; iterations:number}
+export function envelope(v:unknown):v is Envelope { const e=v as Envelope;return !!e&&e.version===2&&e.salt instanceof Uint8Array&&e.salt.length===16&&e.iv instanceof Uint8Array&&e.iv.length===12&&e.ciphertext instanceof ArrayBuffer&&e.iterations===ITERATIONS; }
 export async function derive(passphrase:string,salt:Uint8Array<ArrayBuffer>):Promise<CryptoKey> {
   const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITERATIONS},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);

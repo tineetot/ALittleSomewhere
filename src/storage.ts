@@ -20,6 +20,21 @@ export class IndexedStorage implements StorageAdapter {
     const db=await this.open();
     return new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.objectStore('records').put(value,key);tx.oncomplete=()=>resolve();tx.onabort=tx.onerror=()=>reject(new Error('Save failed. Your draft is still here. Check available device storage and retry.'));});
   }
+  async backup():Promise<Record<string,unknown>> {
+    return {public:await this.get('public'),vault:await this.get('vault'),appearance:await this.get('appearance')};
+  }
+  async replaceBackup(records:Record<string,unknown>):Promise<void> {
+    const db=await this.open();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('records','readwrite');
+      const store=tx.objectStore('records');
+      for(const key of ['public','vault','appearance']) {
+        if(records[key]===undefined)store.delete(key);else store.put(records[key],key);
+      }
+      tx.oncomplete=()=>resolve();
+      tx.onabort=tx.onerror=()=>reject(new Error('Backup could not be imported. Nothing has been replaced.'));
+    });
+  }
 }
 // The lock covers read → transform → write, including encryption, across browser tabs.
 export class SerialQueue {
