@@ -7,7 +7,6 @@ import { turnPage } from './page-turn';
 import { Drafts } from './drafts';
 import { SerialQueue } from './storage';
 import { calendar, dayButtons } from './calendar';
-import { JOURNAL_PROMPTS } from './content';
 const moods=['🥰','😊','😌','🥱','😢','😤','🥳','😴','🤔','😭'];
 const drafts=new Drafts<Partial<Day>>();
 const saves=new SerialQueue();
@@ -17,7 +16,6 @@ let locking=false, uploads=new Set<Promise<void>>(), uploadFailed=false;
 let pendingUpload:{key:string;files:File[]}|undefined;
 let noteTarget:{date:string;id:string}|undefined;
 let ready=false;
-let promptText='';
 let desk:StickerDesk;
 let searchRevision=0;
 export function journalDecorationContext(active:boolean):void {desk?.refresh(active&&ready&&vault.unlocked&&!locking);}
@@ -109,7 +107,7 @@ export async function openJournal():Promise<void>{
 }
 async function renderJournal():Promise<void>{
   if(!vault.unlocked)return;
-  const token=++revision,key=selected;ready=false;rendered=undefined;desk?.clear();resetPrompt();
+  const token=++revision,key=selected;ready=false;rendered=undefined;desk?.clear();
   editor().contentEditable='false';editor().replaceChildren();input('memoryNote').value='';$('memoryGallery').replaceChildren();$('moodRow').replaceChildren();
   input('memoryNote').disabled=true;input('memoryImageInput').disabled=true;
   dateHeading(key,'j');$('journalStamp').textContent=new Date(`${key}T12:00:00`).toLocaleDateString(undefined,{month:'short',day:'numeric'});
@@ -139,30 +137,6 @@ function drawPhotos():void{
   $<HTMLButtonElement>('memoryPrevPhoto').disabled=photoIndex===0;$<HTMLButtonElement>('memoryNextPhoto').disabled=photoIndex>=current.images.length-1;
   $('memoryRemovePhoto').hidden=!image;
 }
-function resetPrompt():void{
-  promptText='';$('promptPocketText').textContent='';$('promptPocketSlip').hidden=true;$('promptPocketSlip').classList.remove('is-opening');
-  const toggle=$<HTMLButtonElement>('promptPocketToggle');toggle.setAttribute('aria-expanded','false');toggle.textContent='Find a little prompt';$('promptPocketStatus').textContent='';
-}
-function drawPrompt():void{
-  const choices=JOURNAL_PROMPTS.filter(prompt=>prompt!==promptText);promptText=choices[Math.floor(Math.random()*choices.length)]!;
-  $('promptPocketText').textContent=promptText;$('promptPocketSlip').hidden=false;
-  const slip=$('promptPocketSlip');slip.classList.remove('is-opening');void slip.offsetWidth;slip.classList.add('is-opening');
-  const toggle=$<HTMLButtonElement>('promptPocketToggle');toggle.setAttribute('aria-expanded','true');toggle.textContent='Tuck prompt away';$('promptPocketStatus').textContent='';
-}
-function tuckPrompt():void{
-  $('promptPocketSlip').hidden=true;$('promptPocketSlip').classList.remove('is-opening');
-  const toggle=$<HTMLButtonElement>('promptPocketToggle');toggle.setAttribute('aria-expanded','false');toggle.textContent='Find a little prompt';
-}
-function usePrompt():void{
-  if(!ready||locking||!promptText)return;
-  const page=editor();
-  if(page.textContent?.trim()){const gap=document.createElement('p');gap.append(document.createElement('br'));page.append(gap);}
-  const prompt=document.createElement('p'),strong=document.createElement('strong');strong.textContent=promptText;prompt.append(strong);
-  const answer=document.createElement('p');answer.append(document.createElement('br'));page.append(prompt,answer);
-  captureHtml();page.focus({preventScroll:true});const range=document.createRange();range.selectNodeContents(answer);range.collapse(false);
-  const selection=window.getSelection();selection?.removeAllRanges();selection?.addRange(range);
-  $('promptPocketStatus').textContent='Prompt added to your page. Your writing saves automatically.';tuckPrompt();
-}
 function updateCount():void{$('memoryNoteCount').textContent=`${input('memoryNote').value.length} / 500`;}
 function captureHtml():void{if(ready&&rendered)patch({html:sanitize(editor().innerHTML)});}
 async function unlock():Promise<void>{
@@ -183,7 +157,7 @@ async function lock():Promise<void>{
     await Promise.all([...uploads]);if(uploadFailed&&pendingUpload)await startUpload(pendingUpload);
     await flushJournal();await vault.lock();revision++;ready=false;rendered=undefined;current=emptyDay();drafts.clear();noteTarget=undefined;
     closePhoto();$('noteBubbleModal').classList.remove('show');input('noteBubbleText').value='';$('calendarOverlayJournal').classList.remove('show');$('calendarDaysJ').replaceChildren();$('journalText').replaceChildren();$('memoryGallery').replaceChildren();input('memoryNote').value='';input('memoryImageInput').value='';$('moodRow').replaceChildren();$('journalStamp').textContent='';$('memoryCounter').textContent='';$('memoryNoteCount').textContent='';$('memoryError').hidden=true;pendingUpload=undefined;uploadFailed=false;clearError();$('memoryStatus').textContent='';
-    $('memoryFrameControl').hidden=true;input('memoryFrame').value='print';resetPrompt();
+    $('memoryFrameControl').hidden=true;input('memoryFrame').value='print';
     const photoCaption=$('memoryGallery').querySelector<HTMLTextAreaElement>('#memoryPhotoCaption');if(photoCaption)photoCaption.value='';
     await openJournal();
   }finally{locking=false;input('memoryFrame').disabled=false;if(vault.unlocked){editor().contentEditable=ready?'true':'false';input('memoryNote').disabled=!ready;input('memoryImageInput').disabled=!ready;const photoCaption=$('memoryGallery').querySelector<HTMLTextAreaElement>('#memoryPhotoCaption');if(photoCaption)photoCaption.disabled=!ready;journalDecorationContext(document.querySelector('[data-tab="journal"]')?.classList.contains('active')||false);}}
@@ -201,9 +175,6 @@ export function initJournal():void {
   });
   on('journalSearchForm','submit',event=>{event.preventDefault();return searchJournal();});
   on('journalSearchClose','click',()=>{$('journalSearchToggle').focus();clearJournalSearch();});
-  on('promptPocketToggle','click',()=>{if(!ready||locking)return;if($('promptPocketSlip').hidden)drawPrompt();else tuckPrompt();});
-  on('promptPocketAnother','click',()=>{if(ready&&!locking)drawPrompt();});
-  on('promptPocketUse','click',usePrompt);
   on('journalText','input',captureHtml);
   on('journalText','paste',e=>{
     e.preventDefault();const paste=e as ClipboardEvent;

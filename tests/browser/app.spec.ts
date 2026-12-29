@@ -100,21 +100,12 @@ test('Journal search matches private entry text, filters by date, opens a result
   await page.locator('#lockJournalBtn').click();await expect(page.locator('#journalSearch')).toBeHidden();
   await expect(page.locator('#journalSearchResults')).toBeEmpty();await expect(page.locator('#journalSearchText')).toHaveValue('');await expect(page.locator('#journalSearchDate')).toHaveValue('');
 });
-test('Prompt Pocket is optional, inserts at the end of Journal writing, and saves privately',async({page})=>{
-  await setupPrivate(page);await page.locator('#journalText').fill('My original journal entry');
-  await expect(page.locator('#promptPocketToggle')).toHaveAttribute('aria-expanded','false');
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.locator('#promptPocketToggle').click();await expect(page.locator('#promptPocketSlip')).toBeVisible();
-  await expect(page.locator('#promptPocketSlip')).toHaveCSS('animation-name','prompt-unfold');
-  const firstPrompt=await page.locator('#promptPocketText').innerText();expect(firstPrompt.length).toBeGreaterThan(10);
-  await expect(page.locator('#promptPocketUse')).toHaveCSS('background-color','rgb(150, 59, 93)');
-  await page.locator('#promptPocketAnother').click();const prompt=await page.locator('#promptPocketText').innerText();expect(prompt).not.toBe(firstPrompt);
-  await page.locator('#promptPocketUse').click();await expect(page.locator('#journalText')).toContainText('My original journal entry');await expect(page.locator('#journalText')).toContainText(prompt);
-  await expect(page.locator('#journalText')).toHaveCSS('outline-style','none');
-  await expect(page.locator('#promptPocketStatus')).toContainText('Prompt added');await expect(page.locator('#promptPocketToggle')).toHaveAttribute('aria-expanded','false');
-  await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('#promptPocketSlip')).toHaveCSS('animation-duration','0s');
-  await page.locator('#lockJournalBtn').click();await expect(page.locator('#journalContent')).toBeHidden();await tab(page,'Journal');await unlock(page);
-  await expect(page.locator('#journalText')).toContainText('My original journal entry');await expect(page.locator('#journalText')).toContainText(prompt);
+test('Journal stays focused on writing while Reflect keeps its daily prompt',async({page})=>{
+  await setupPrivate(page);
+  await expect(page.locator('#promptPocketToggle')).toHaveCount(0);
+  await tab(page,'Reflect');
+  await expect(page.locator('#promptText')).toBeVisible();
+  await expect(page.locator('.reflect-prompt-card .eyebrow')).toHaveText('Daily prompt');
 });
 test('Memories keep individual photo captions with their photos and frames',async({page})=>{
   await setupPrivate(page);await page.locator('#memoryImageInput').setInputFiles([await photo(page),await photo(page,true)]);
