@@ -82,6 +82,10 @@ Approved after the user reviewed the direction and said “go.” This section s
 
 - No implementation blocker or deployment task is outstanding.
 
+## Rainy-day landing nook — 29 December 2026
+
+Added the agreed cozy landing signature: a custom inline SVG hot-chocolate mug with saucer and heart detail beside the diary, soft rising steam, and faint edge-masked rain over the existing washed pink background. The diary entrance, interactive note/flower/butterfly/ribbon, onboarding, keyboard behavior and reduced-motion handling remain intact. Verification: `npm run check`, `npm test`, `npm run build`, diagnostics and the Microsoft Edge browser suite pass. No deployment.
+
 ## Reflect single-column writing flow — 29 December 2026
 
 Reorganized the Reflect writing area in `src/stationery.css` so the compact Daily prompt appears above the full-width Gratitude List at every viewport size. The Gratitude List now grows with its entries instead of sharing a forced two-column height. Existing IDs, date-bound drafts, save behavior, and streak calculations remain unchanged. Added a browser geometry regression for the vertical order and width relationship. Verification: `npm run check`, `npm test`, `npm run build`, diagnostics and the 43-test Microsoft Edge suite pass.

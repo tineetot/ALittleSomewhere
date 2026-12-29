@@ -30,7 +30,18 @@ landing.innerHTML=`
 <button id="pressedFlower" class="desk-flower" aria-label="Turn the pressed flower" aria-pressed="false"><svg viewBox="0 0 120 200" aria-hidden="true"><path d="M55 180Q84 90 61 48" fill="none" stroke="#707c59" stroke-width="3" stroke-linecap="round"/><g fill="#a6ad86" stroke="#707c59" stroke-width="2" stroke-linejoin="round"><path d="M65 138Q20 127 29 99Q64 99 65 138Z"/><path d="M70 112Q112 98 101 76Q72 78 70 112Z"/></g><g fill="#e8a8ba" stroke="#b7748d" stroke-width="1.4"><ellipse cx="59" cy="31" rx="14" ry="23"/><ellipse cx="59" cy="31" rx="14" ry="23" transform="rotate(72 59 48)"/><ellipse cx="59" cy="31" rx="14" ry="23" transform="rotate(144 59 48)"/><ellipse cx="59" cy="31" rx="14" ry="23" transform="rotate(216 59 48)"/><ellipse cx="59" cy="31" rx="14" ry="23" transform="rotate(288 59 48)"/></g><circle cx="59" cy="48" r="10" fill="#d4af69"/></svg></button>
 <div class="diary-book" id="diaryBook"><div class="diary-inside" inert><h2 class="display italic">A Little<br>Somewhere</h2></div>
 <div class="diary-cover" id="diaryCover"><div class="cover-border"><div class="display italic">A Little<br>Somewhere</div><svg class="cover-flower" viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M49 99V49M49 83C22 85 17 66 23 62C42 60 49 75 49 83ZM49 70C75 71 84 54 78 50C61 49 50 60 49 70Z"/><g transform="translate(49 30)"><path d="M0-9C-20-37-33-12-13-2C-43 2-24 29-8 13C-6 44 21 31 11 12C39 26 41-4 15-5C33-29 4-39 0-9Z"/><circle r="8"/><circle r="3" fill="currentColor" stroke="none"/></g></svg></div><span class="diary-ribbon"></span></div></div>
-<span class="desk-pencil" aria-hidden="true"></span></div>
+<span class="desk-pencil" aria-hidden="true"></span>
+<div class="hot-chocolate" aria-hidden="true">
+<svg viewBox="0 0 180 170" role="presentation">
+<g class="mug-steam" fill="none" stroke="#fffaf4" stroke-linecap="round" stroke-width="4"><path d="M70 48C54 34 78 24 63 8"/><path d="M101 48C84 34 109 23 94 6"/></g>
+<ellipse class="mug-shadow" cx="91" cy="145" rx="62" ry="11"/>
+<path class="saucer" d="M31 132C44 157 141 160 153 132C140 143 47 143 31 132Z"/>
+<path class="mug-body" d="M48 73C51 119 58 136 93 138C128 136 136 119 138 73Z"/>
+<path class="mug-rim" d="M48 73C48 57 137 57 138 73C137 90 50 90 48 73Z"/>
+<path class="mug-drink" d="M55 71C61 61 126 61 132 71C125 81 62 81 55 71Z"/>
+<path class="mug-handle" d="M136 82C173 76 169 119 137 115"/>
+<path class="mug-heart" d="M93 99C82 88 68 104 93 119C118 104 104 88 93 99Z"/>
+</svg></div></div>
 </div>`;
 initLandingScene(landing);
 let opened=false,opening=false;
