@@ -82,6 +82,14 @@ Approved after the user reviewed the direction and said “go.” This section s
 
 - No implementation blocker or deployment task is outstanding.
 
+## Journal vertical rhythm — 29 December 2026
+
+Removed the obsolete locked-Journal top spacer from the unlocked Journal state. The Decorate toolbar remains attached to the lock screen when Journal is locked, while the unlocked Journal heading now begins at the same vertical position as Reflect and the other tabs. Added a regression assertion that the unlocked tab does not retain the locked-host spacing class. Verification: `npm run check`, `npm test`, `npm run build`, focused alignment test, full Edge browser suite and diagnostics pass.
+
+## Journal heading alignment — 29 December 2026
+
+Moved the unlocked Journal Decorate toolbar into the Journal heading card and matched the shared heading grid used by Reflect and the other tabs. `Notebook / 01`, `Journal`, Decorate, Find an entry and Lock journal now occupy intentional heading/action rows instead of splitting across separate top areas. Locked Journal still keeps Decorate attached to its lock-screen host. Verification: focused heading-alignment test, full Edge suite, strict TypeScript, production build/release verification and diagnostics pass.
+
 ## Rainy-day landing nook — 29 December 2026
 
 Added the agreed cozy landing signature: a custom inline SVG hot-chocolate mug with saucer and heart detail beside the diary, soft rising steam, and faint edge-masked rain over the existing washed pink background. The diary entrance, interactive note/flower/butterfly/ribbon, onboarding, keyboard behavior and reduced-motion handling remain intact. Verification: `npm run check`, `npm test`, `npm run build`, diagnostics and the Microsoft Edge browser suite pass. No deployment.

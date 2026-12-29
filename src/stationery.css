@@ -83,6 +83,10 @@ body[data-paper="floral"] #scrapbookBackdrop::before,.swatch-floral{background-i
 .tab-panel>.card:first-child{margin-bottom:8px;padding-bottom:18px;}.tab-panel>.card:first-child h2{font-size:32px;}
 #journalContent>.card:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;background:transparent;box-shadow:none;border:0;padding:0 0 20px;}
 #journalContent>.card:first-child::before{display:none;}#journalContent>.card:first-child .eyebrow{width:100%;}#journalContent>.card:first-child h2{flex:1;margin:0!important;font-size:32px;}#lockJournalBtn{margin:0!important;font-size:11px;padding:8px 14px;min-height:36px;}
+#journalContent>.card:first-child.tab-heading-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;}
+#journalContent>.card:first-child.tab-heading-card>.eyebrow{grid-column:1;grid-row:1;width:auto!important;margin:0;}
+#journalContent>.card:first-child.tab-heading-card>h2{grid-column:1;grid-row:2;margin:3px 0 0!important;}
+#journalContent>.card:first-child.tab-heading-card>.journal-heading-actions{grid-column:1;grid-row:3;margin-top:8px;}
 .journal-page{overflow:hidden;border-radius:6px 16px 16px 6px;border-left:5px solid #ead8d8;background:#fffaf4;box-shadow:3px 4px 0 -1px #fffaf4,4px 5px 0 -1px var(--lace),0 10px 25px #5c43530c;}
 .journal-page .washi{display:none;}.journal-page::after{content:'';position:absolute;left:8px;top:0;bottom:0;width:8px;background:linear-gradient(90deg,#5c43530b,transparent);pointer-events:none;}
 .journal-stamp{border:0;background:none;box-shadow:none;font-family:'Caveat',cursive;font-size:18px;transform:rotate(-4deg);color:var(--plum-soft);}

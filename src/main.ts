@@ -71,19 +71,21 @@ function positionDecorate(): void {
         "wheel-heading-row",
         "locked-journal-heading",
         "journal-unlocked-heading",
+        "journal-decorate-host",
       ),
     );
   if (active === "journal") {
-    heading.classList.add("journal-decorate-host");
+    if (lockedJournal) heading.classList.add("journal-decorate-host");
     if (!lockedJournal)
       contentHeading().classList.add("tab-heading-card", "journal-unlocked-heading");
   } else
     heading.classList.add(
       active === "wheel" ? "wheel-heading-row" : "tab-heading-card",
     );
-  if (toolbar.parentElement !== heading) {
+  const destination = active === "journal" && !lockedJournal ? contentHeading() : heading;
+  if (toolbar.parentElement !== destination) {
     decorateDrawer.open = false;
-    heading.append(toolbar);
+    destination.append(toolbar);
   }
 
   function contentHeading(): HTMLElement {

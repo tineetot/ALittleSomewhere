@@ -144,14 +144,15 @@ test('Decorate stays beside the active section heading across tabs',async({page}
   await checkAligned(page.locator('#tab-planner > .tab-heading-card h2'),page.locator('#tab-planner > .tab-heading-card .desk-toolbar'));
   await tab(page,'Reflect');await checkAligned(page.locator('#tab-reflect > .tab-heading-card h2'),page.locator('#tab-reflect > .tab-heading-card .desk-toolbar'));
   await tab(page,'Journal');await checkJournalToolbarOutsideCard(page.locator('#journalLockScreen>.card'));
-  await setupPrivate(page);await checkJournalToolbarOutsideCard(page.locator('#journalContent>.card:first-child'));
+  await setupPrivate(page);await expect(page.locator('#journalContent>.card:first-child>.desk-toolbar')).toHaveCount(1);await expect(page.locator('#tab-journal>.desk-toolbar')).toHaveCount(0);await expect(page.locator('#tab-journal')).not.toHaveClass(/journal-decorate-host/);
+  const journalTitle=await page.locator('#journalContent>.card:first-child h2').boundingBox(),journalToolbar=await page.locator('#journalContent>.card:first-child>.desk-toolbar').boundingBox();expect(journalTitle).not.toBeNull();expect(journalToolbar).not.toBeNull();expect(Math.abs((journalTitle!.y+journalTitle!.height/2)-(journalToolbar!.y+journalToolbar!.height/2))).toBeLessThan(24);
   await tab(page,'Spin');await checkAligned(page.locator('#wheelCard .wheel-heading-copy h2'),page.locator('#wheelCard .wheel-heading-row .desk-toolbar'));
   await page.locator('#spinActivity').click();await expect(page.locator('#keepActivity')).toBeVisible();await checkAligned(page.locator('#wheelCard .wheel-heading-copy h2'),page.locator('#wheelCard .wheel-heading-row .desk-toolbar'));
   await page.locator('#keepActivity').click();await expect(page.locator('#spinActivity')).toBeVisible();await checkAligned(page.locator('#wheelCard .wheel-heading-copy h2'),page.locator('#wheelCard .wheel-heading-row .desk-toolbar'));
   await page.locator('#spinActivity').click();await expect(page.locator('#keepActivity')).toBeVisible();await checkAligned(page.locator('#wheelCard .wheel-heading-copy h2'),page.locator('#wheelCard .wheel-heading-row .desk-toolbar'));
   await page.locator('#keepActivity').click();await expect(page.locator('#startDateBtn')).toBeVisible();await checkAligned(page.locator('#wheelCard .wheel-heading-copy h2'),page.locator('#wheelCard .wheel-heading-row .desk-toolbar'));
   await tab(page,'Passport');await checkAligned(page.locator('#tab-passport > .tab-heading-card h2'),page.locator('#tab-passport > .tab-heading-card .desk-toolbar'));
-  await page.setViewportSize({width:390,height:844});await tab(page,'Spin');await page.locator('#startOverBtn').click();await expect(page.locator('.hub svg')).toBeVisible();await expect(page.locator('.hub svg')).toHaveAttribute('viewBox','0 0 24 24');await tab(page,'Journal');await checkJournalToolbarOutsideCard(page.locator('#journalContent>.card:first-child'));
+  await page.setViewportSize({width:390,height:844});await tab(page,'Spin');await page.locator('#startOverBtn').click();await expect(page.locator('.hub svg')).toBeVisible();await expect(page.locator('.hub svg')).toHaveAttribute('viewBox','0 0 24 24');await tab(page,'Journal');await expect(page.locator('#journalContent>.card:first-child>.desk-toolbar')).toHaveCount(1);
   await page.locator('#lockJournalBtn').click();await expect(page.locator('#journalLockScreen')).toBeVisible();await checkJournalToolbarOutsideCard(page.locator('#journalLockScreen>.card'));
 });
 test('Failed private saves prevent locking and retain drafts until retry',async({page})=>{
