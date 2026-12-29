@@ -82,6 +82,10 @@ Approved after the user reviewed the direction and said “go.” This section s
 
 - No implementation blocker or deployment task is outstanding.
 
+## Reflect single-column writing flow — 29 December 2026
+
+Reorganized the Reflect writing area in `src/stationery.css` so the compact Daily prompt appears above the full-width Gratitude List at every viewport size. The Gratitude List now grows with its entries instead of sharing a forced two-column height. Existing IDs, date-bound drafts, save behavior, and streak calculations remain unchanged. Added a browser geometry regression for the vertical order and width relationship. Verification: `npm run check`, `npm test`, `npm run build`, diagnostics and the 43-test Microsoft Edge suite pass.
+
 ## Journal prompt declutter — 29 December 2026
 
 Removed the optional Journal Prompt Pocket from `index.html`, `src/journal.ts`, `src/stationery.css` and `src/content.ts` so the Journal toolbar stays focused on formatting, font, mood and writing. Reflect's streak-backed Daily prompt remains unchanged. Replaced the old Prompt Pocket browser test with a regression check that Journal has no prompt control while Reflect still shows its Daily prompt. Verification: `npm run check`, `npm test`, `npm run build`, diagnostics and the focused Edge regression pass. The full 42-test Edge run passed the new test and all unrelated coverage except one transient private-save test failure; that test passed when rerun alone. No deployment.

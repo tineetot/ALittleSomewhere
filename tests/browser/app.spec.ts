@@ -73,6 +73,14 @@ test('Reflect answers remain on their original dates through rapid navigation an
   await tab(page,'Reflect');await expect(page.locator('#promptAnswer')).toBeEnabled();await page.locator('#promptAnswer').fill('Original day answer');await page.locator('#nextRDayBtn').click();await expect(page.locator('#promptAnswer')).toHaveValue('');await page.locator('#promptAnswer').fill('Next day answer');await page.locator('#gratitudeInput').fill('A warm drink');await page.locator('#gratitudeAddBtn').click();await expect(page.locator('#promptAnswer')).toHaveValue('Next day answer');
   await page.locator('#prevRDayBtn').click();await expect(page.locator('#promptAnswer')).toHaveValue('Original day answer');await expect(page.locator('#saveState')).toHaveText('Saved');await page.reload();await tab(page,'Reflect');await expect(page.locator('#promptAnswer')).toHaveValue('Original day answer');
 });
+test('Reflect stacks the compact prompt above the growing gratitude list',async({page})=>{
+  await tab(page,'Reflect');
+  const prompt=await page.locator('.reflect-prompt-card').boundingBox();
+  const gratitude=await page.locator('.reflect-gratitude-card').boundingBox();
+  expect(prompt).not.toBeNull();expect(gratitude).not.toBeNull();
+  expect(gratitude!.y).toBeGreaterThan(prompt!.y+prompt!.height-1);
+  expect(gratitude!.width).toBeGreaterThanOrEqual(prompt!.width-1);
+});
 test('Journal preserves writing through mood, font, date, locking and reload',async({page})=>{
   await setupPrivate(page);await page.locator('#journalText').fill('A private little story');await expect(page.locator('#journalText')).toHaveCSS('outline-style','none');await page.getByRole('button',{name:'Mood happy',exact:true}).click();await page.locator('#fontPicker').selectOption("'Patrick Hand', cursive");await expect(page.locator('#journalText')).toHaveText('A private little story');await page.locator('#nextJDayBtn').click();await expect(page.locator('#journalText')).toBeEmpty();await page.locator('#prevJDayBtn').click();await expect(page.locator('#journalText')).toHaveText('A private little story');
   await page.screenshot({path:'test-results/journal-desktop.png',fullPage:true});await page.locator('#lockJournalBtn').click();await expect(page.locator('#journalContent')).toBeHidden();await expect(page.locator('#journalText')).toBeEmpty();await page.reload();await tab(page,'Journal');await unlock(page);await expect(page.locator('#journalText')).toHaveText('A private little story');await expect(page.getByRole('button',{name:'Mood happy',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('#fontPicker')).toHaveValue("'Patrick Hand', cursive");

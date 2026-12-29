@@ -125,15 +125,15 @@ body[data-paper="floral"] #scrapbookBackdrop::before,.swatch-floral{background-i
 #tab-reflect .streak-chip+.streak-chip{border-left:1px dashed #f0dce3;}
 #tab-reflect .streak-chip .num{font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;}
 #tab-reflect .streak-chip .label{margin-top:4px;font-size:10px;font-weight:600;letter-spacing:.08em;line-height:1.25;white-space:nowrap;color:var(--plum-soft);}
-.reflect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;}
+.reflect-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;}
 .reflect-grid>.card{display:flex;flex-direction:column;margin-bottom:0;min-width:0;}
 .reflect-prompt-card .prompt-text{margin:8px 0 14px;font-size:20px;line-height:1.35;}
-#promptAnswer{flex:1 1 auto;min-height:150px;}
+#promptAnswer{flex:0 0 auto;min-height:150px;}
 .reflect-gratitude-card .gratitude-add-row{margin:10px 0 14px;align-items:center;}
 .reflect-gratitude-card .gratitude-add-row input{min-width:0;min-height:44px;border-radius:10px;}
 .reflect-gratitude-card #gratitudeAddBtn{min-height:44px;padding:10px 20px;font-size:13px;white-space:nowrap;flex-shrink:0;}
 .reflect-gratitude-card #gratitudeList{flex:1 1 auto;}
-@media(max-width:819px){.reflect-summary{grid-template-columns:1fr;}#tab-reflect .quote-card{padding:14px 16px;}#tab-reflect .streak-row{border-left:0;border-top:1px dashed var(--lace);}#tab-reflect .streak-chip{flex:1 1 50%;min-width:0;padding:11px 12px;}.reflect-grid{grid-template-columns:1fr;}#promptAnswer{min-height:120px;}}
+@media(max-width:819px){.reflect-summary{grid-template-columns:1fr;}#tab-reflect .quote-card{padding:14px 16px;}#tab-reflect .streak-row{border-left:0;border-top:1px dashed var(--lace);}#tab-reflect .streak-chip{flex:1 1 50%;min-width:0;padding:11px 12px;}#promptAnswer{min-height:120px;}}
 @media(max-width:420px){.reflect-gratitude-card .gratitude-add-row{flex-wrap:wrap;}.reflect-gratitude-card #gratitudeAddBtn{margin-left:auto;}}.card{border-radius:8px;}.card::before{border-radius:5px;}.task-item-single{background:#f7eef0;border-radius:6px;}
 .wheel-help{display:none;}
 .wheel-heading-row{max-width:1040px;}
