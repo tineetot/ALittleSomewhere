@@ -53,7 +53,7 @@ export function initSettings(flush:()=>Promise<void>,afterImport:()=>Promise<voi
   const review=()=>document.querySelector<HTMLElement>('.backup-confirm')!;
   const confirmButton=document.querySelector<HTMLButtonElement>('.backup-confirm .primary')!;
   const close=()=>{modal.classList.remove('show');pending=undefined;$<HTMLInputElement>('backupFile').value='';};
-  on('settingsBtn','click',()=>modal.classList.add('show'));
+  on('settingsBtn','click',()=>{document.querySelector<HTMLDetailsElement>('#mainMenu')!.open=false;document.querySelector<HTMLDetailsElement>('#decorateDrawer')!.open=false;modal.classList.add('show');});
   on('settingsClose','click',close);
   on('settingsLock','click',async()=>{await afterImport();$('backupStatus').textContent='Journal locked. Private pages were cleared from the screen.';});
   on('exportBackup','click',async()=>{await flush();await exportBackup();$('backupStatus').textContent='Backup downloaded. Keep it somewhere safe.';});

@@ -28,8 +28,7 @@ test('Main menu is aligned with header actions and opens accessibly on desktop a
     const tabsBox=await page.getByRole('navigation',{name:'Your scrapbook sections'}).boundingBox();expect(tabsBox).not.toBeNull();
     const headerAfter=await page.locator('header.top').boundingBox(),mainAfter=await page.locator('main').boundingBox();
     expect(headerAfter).toEqual(headerBefore);expect(tabsBox).toEqual(tabsBefore);expect(mainAfter).toEqual(mainBefore);
-    const tabsDoNotOverlapPanel=panelBox!.x+panelBox!.width<=tabsBox!.x+1||tabsBox!.x+tabsBox!.width<=panelBox!.x+1||panelBox!.y+panelBox!.height<=tabsBox!.y+1||tabsBox!.y+tabsBox!.height<=panelBox!.y+1;
-    expect(tabsDoNotOverlapPanel).toBe(true);
+    expect(panelBox!.y).toBeGreaterThanOrEqual((await menu.boundingBox())!.y+(await menu.boundingBox())!.height);
     const itemSpacing=await panel.evaluate(element=>Array.from(element.querySelectorAll('li button')).every(button=>{const [label,badge]=Array.from(button.children) as HTMLElement[];return label.getBoundingClientRect().right+8<=badge.getBoundingClientRect().left;}));expect(itemSpacing).toBe(true);
     await page.keyboard.press('Escape');await expect(menu).not.toHaveAttribute('open','');await expect(summary).toHaveAttribute('aria-expanded','false');await expect(summary).toBeFocused();
     await summary.click();await page.getByRole('navigation',{name:'Your scrapbook sections'}).getByRole('button',{name:'Reflect'}).click();await expect(menu).not.toHaveAttribute('open','');

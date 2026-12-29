@@ -14,6 +14,13 @@
 - Removed the Settings handwritten subtitle and decorative symbol marks. Settings now uses the simple Quicksand interface font throughout while backup behavior remains unchanged.
 - Live browser geometry check confirms the modal title is fully visible, the header no longer overlaps it, and the production build/release verifier pass.
 
+## Settings/menu layering fix — 29 December 2026
+
+- Main menu dropdown is attached directly below its trigger without changing the header or Planner position at desktop, 390px, or 320px widths.
+- The dropdown’s empty background lets clicks reach the underlying navigation while its Settings/Motivational Jar actions remain interactive.
+- Opening Settings now closes Main menu and Decorate first, preventing Decorate controls from appearing above or behind the Settings modal.
+- The focused Main menu browser regression passes after rebuilding the production preview.
+
 Status: implemented locally. No deployment, Firebase access, database modification, or legacy data migration performed.
 
 ## Pink landing background — 26 December 2026
