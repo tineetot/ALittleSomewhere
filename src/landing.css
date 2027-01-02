@@ -47,7 +47,7 @@ body.on-cover{background:var(--blush)}body.on-cover #scrapbookBackdrop{display:n
 @media(max-width:600px){.onboarding-dialog{padding:26px 20px 22px}}
 
 /* Layered desk edges leave a quiet, readable centre. */
-#landing{--landing-image-wash:.72;isolation:isolate;background-color:var(--blush);background-image:linear-gradient(rgb(255 250 244 / var(--landing-image-wash)),rgb(255 250 244 / var(--landing-image-wash))),url("./assets/bg-pink.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
+#landing{--landing-image-wash:.64;isolation:isolate;background-color:var(--blush);background-image:linear-gradient(rgb(255 250 244 / var(--landing-image-wash)),rgb(255 250 244 / var(--landing-image-wash))),url("./assets/bg-pink.jpg");background-size:cover;background-position:center;background-repeat:no-repeat}
 #landing::before{display:none}
 .landing-scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.18;--scene-x:0px;--scene-y:0px}
 .scene-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 0 80%,#f2aac355,transparent 45%),radial-gradient(ellipse at 100% 10%,#f9cddd99,transparent 45%)}
@@ -74,18 +74,19 @@ body.on-cover{background:var(--blush)}body.on-cover #scrapbookBackdrop{display:n
 @media(max-width:600px){.scene-gingham{left:-247px;opacity:.65}.scene-paper{right:-267px}.scene-botanical{width:115px;height:230px;opacity:.5}.botanical-left{left:-50px;bottom:-40px}.botanical-right{right:-65px;top:90px}.scene-ribbon{right:5px;width:55px;scale:.65;transform-origin:top right}.welcome-mast{padding-right:24px}.scene-butterfly{width:62px;height:60px;left:20%;bottom:28px}.scene-doily{right:-135px;bottom:-240px}.welcome-actions{min-height:120px}.scene-thread{height:125px}}
 @media(prefers-reduced-motion:reduce){.scene-butterfly[aria-pressed=true] svg{animation:none}.landing-scene{--scene-x:0px!important;--scene-y:0px!important}}
 
-.welcome-stage{position:relative;max-width:1180px;margin:12px auto 0}
+.welcome-stage{position:relative;width:100%;max-width:1480px;margin:12px auto 0}
 .welcome-copy{position:relative;z-index:1}
 .welcome-intro{padding-top:24px}
 .welcome-intro h1{margin:0}
 .welcome-actions{min-height:0;margin-top:18px;gap:8px;align-items:center}
 @media(min-width:1100px){
-  .welcome-stage{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,4vw,60px);height:clamp(440px,calc(100svh - 170px),510px);margin-top:8px}
-  .welcome-copy{padding-left:clamp(0px,2vw,28px)}
+  .welcome-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,60px);height:clamp(440px,calc(100svh - 132px),760px);margin-top:8px}
+  .welcome-copy{width:min(100%,500px);justify-self:end;padding-left:0;transform:translateX(-10px)}
   .welcome-intro{position:relative;top:auto;left:auto;width:auto;text-align:left;padding:0}
   .welcome-intro h1{font-size:clamp(48px,4.2vw,68px);line-height:1.08}
   .welcome-actions{position:relative;top:auto;left:auto;width:auto;margin:22px 0 0;align-items:flex-start;z-index:auto}
-  .diary-desk{width:100%;max-width:560px;height:460px;margin:0 auto}
+  .diary-desk{width:100%;max-width:none;height:460px;margin:0 auto;transform:translateX(clamp(-220px,calc(-11.5vw - 20px),-146px))}
+  .desk-note{left:calc(50% - 230px)}
   .diary-book{top:48px}
   .desk-note{top:42px}
   .desk-flower{top:145px}
@@ -106,11 +107,6 @@ body.on-cover{background:var(--blush)}body.on-cover #scrapbookBackdrop{display:n
   .diary-desk{margin-top:0}
   .desk-flower{right:-8px;width:48px;transform:rotate(10deg);z-index:3}
 }
-@media(min-width:1300px){
-  .welcome-copy{transform:translateX(148px)}
-  .diary-desk{transform:translateX(-31px)}
-}
-
 /* Rainy-day signature: one warm mug, quiet steam, and rain held to the edges. */
 .hot-chocolate{position:absolute;left:calc(50% + 164px);top:265px;width:178px;height:170px;z-index:1;filter:drop-shadow(3px 8px 5px #5c43531c);transform:rotate(5deg);transition:transform .35s ease}
 .hot-chocolate svg{width:100%;height:100%;overflow:visible}

@@ -1,4 +1,11 @@
-# Project handoff — 28 October 2026
+# Project handoff — 2 January 2027
+
+## Landing viewport composition — 2 January 2027
+
+- Expanded and vertically centered the desktop welcome stage to use the available viewport height, widened the composition, and removed the large copy/desk offsets that pushed the diary scene right of center.
+- Increased visibility of the full-screen pink background while preserving headline contrast and the existing mobile layout and diary-opening interaction.
+- Added a real-browser geometry regression at 1632×768 for viewport fill, scene centering, heading/diary spacing, and overflow. Existing desktop tests also check heading and paper-note separation.
+- Verification: `npm run check`, 12 logic tests, production build/release verification, and all 44 Edge browser tests pass. No deployment performed.
 
 ## Settings and backup window — 29 December 2026
 

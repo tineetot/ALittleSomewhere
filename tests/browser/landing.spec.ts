@@ -36,6 +36,18 @@ await page.locator('#enterSpace').evaluate(el=>Promise.all(el.getAnimations().ma
 const next=await page.locator('#enterSpace').boundingBox();
 expect(next).not.toBeNull();expect(Math.abs(next!.y-bounds!.y)).toBeLessThanOrEqual(1);expect(Math.abs(next!.x-bounds!.x)).toBeLessThanOrEqual(1);
 });
+test('Wide landing fills the viewport and centers the complete diary composition',async({page})=>{
+await page.setViewportSize({width:1632,height:768});await page.goto('/');
+const layout=await page.evaluate(()=>{const rect=(selector:string)=>document.querySelector(selector)!.getBoundingClientRect(),title=document.querySelector('.welcome-intro h1')!,range=document.createRange();range.selectNodeContents(title);const titleRight=Math.max(...[...range.getClientRects()].map(line=>line.right)),landing=rect('#landing'),stage=rect('.welcome-stage'),parts=['.welcome-intro h1','#openDiary','.desk-note','.desk-flower','.diary-book','.desk-pencil','.hot-chocolate'].map(rect),left=Math.min(...parts.map(part=>part.left)),right=Math.max(...parts.map(part=>part.right));return {viewport:{width:innerWidth,height:innerHeight},landing:{left:landing.left,top:landing.top,width:landing.width,height:landing.height},stage:{left:stage.left,top:stage.top,width:stage.width,height:stage.height,bottom:stage.bottom},landingPaddingBottom:parseFloat(getComputedStyle(document.querySelector('#landing')!).paddingBottom),compositionCenter:(left+right)/2,viewportCenter:innerWidth/2,gap:rect('#diaryBook').left-Math.max(titleRight,rect('#openDiary').right),noteGap:rect('.desk-note').left-titleRight,scroll:{width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight}}});
+expect(layout.landing).toEqual({left:0,top:0,width:layout.viewport.width,height:layout.viewport.height});
+expect(Math.abs(layout.stage.left+layout.stage.width/2-layout.viewportCenter)).toBeLessThan(1);
+expect(Math.abs(layout.stage.bottom+layout.landingPaddingBottom-layout.viewport.height)).toBeLessThanOrEqual(1);
+expect(Math.abs(layout.compositionCenter-layout.viewportCenter)).toBeLessThanOrEqual(40);
+expect(layout.gap).toBeGreaterThanOrEqual(0);expect(layout.gap).toBeLessThanOrEqual(140);
+expect(layout.noteGap).toBeGreaterThanOrEqual(0);
+expect(layout.scroll.width).toBeLessThanOrEqual(layout.viewport.width+1);expect(layout.scroll.height).toBeLessThanOrEqual(layout.viewport.height+1);
+await page.screenshot({path:'test-results/landing-wide-centered.png'});
+});
 for(const width of [390,768,1440,1680])test(`Diary entrance and saved app navigation at ${width}px`,async({page})=>{
 await page.setViewportSize({width,height:900});await page.goto('/');
 await expect(page.locator('#landing')).toBeVisible();await expect(page.locator('#appShell')).toBeHidden();
@@ -53,7 +65,7 @@ await page.locator('#openDiary').click();await expect(page.locator('#enterSpace'
 expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 const centres=await page.evaluate(()=>{const book=document.getElementById('diaryBook')!.getBoundingClientRect(),desk=document.querySelector('.diary-desk')!.getBoundingClientRect();return {book:book.left+book.width/2,desk:desk.left+desk.width/2};});
 expect(Math.abs(centres.book-centres.desk)).toBeLessThan(1);
-if(width>=1300){const composition=await page.evaluate(()=>{const stage=document.querySelector('.welcome-stage')!.getBoundingClientRect(),title=document.querySelector('.welcome-intro h1')!,range=document.createRange();range.selectNodeContents(title);const titleRight=Math.max(...[...range.getClientRects()].map(rect=>rect.right)),action=document.querySelector('#openDiary')!.getBoundingClientRect(),book=document.querySelector('#diaryBook')!.getBoundingClientRect();return {center:stage.left+stage.width/2,gap:book.left-Math.max(titleRight,action.right)};});expect(Math.abs(composition.center-width/2)).toBeLessThan(1);expect(composition.gap).toBeGreaterThanOrEqual(0);expect(composition.gap).toBeLessThanOrEqual(140);}
+if(width>=1300){const composition=await page.evaluate(()=>{const stage=document.querySelector('.welcome-stage')!.getBoundingClientRect(),title=document.querySelector('.welcome-intro h1')!,range=document.createRange();range.selectNodeContents(title);const titleRight=Math.max(...[...range.getClientRects()].map(rect=>rect.right)),action=document.querySelector('#openDiary')!.getBoundingClientRect(),book=document.querySelector('#diaryBook')!.getBoundingClientRect(),note=document.querySelector('.desk-note')!.getBoundingClientRect();return {center:stage.left+stage.width/2,gap:book.left-Math.max(titleRight,action.right),noteGap:note.left-titleRight};});expect(Math.abs(composition.center-width/2)).toBeLessThan(1);expect(composition.gap).toBeGreaterThanOrEqual(0);expect(composition.gap).toBeLessThanOrEqual(140);expect(composition.noteGap).toBeGreaterThanOrEqual(0);}
 await page.screenshot({path:`test-results/diary-open-${width}.png`});
 await page.locator('#enterSpace').click();await expect(page.locator('#appShell')).toBeVisible();await expect(page.locator('#landing')).toBeHidden();await page.locator('#exploreOnMyOwn').click();
 await page.locator('#newTaskText').fill('From my diary');await page.locator('#addTaskBtn').click();await expect(page.locator('.task-text')).toHaveText('From my diary');
